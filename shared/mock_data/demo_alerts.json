@@ -1,0 +1,120 @@
+[
+  {
+    "alert_id": "ALT-2026-001",
+    "rule_id": "RULE-AWS-001",
+    "rule_name": "Multiple Failed AWS Console Logins (Brute Force)",
+    "severity": "HIGH",
+    "mitre_tactic": "Credential Access",
+    "mitre_technique": "T1110.001",
+    "source_ip": "198.51.100.25",
+    "target_user": "Alice",
+    "target_resource": "AWS-Console",
+    "description": "5 failed login attempts detected within 60 seconds from IP 198.51.100.25 targeting user Alice",
+    "risk_score": 85,
+    "timestamp": "2026-10-17T12:05:00Z",
+    "evidence": {
+      "attempt_count": 5,
+      "window_seconds": 60
+    },
+    "status": "NEW",
+    "id": "ALT-2026-001",
+    "data_source": "demo",
+    "risk_source": "sample_priority",
+    "risk_explanation": "Curated sample case priority; not an attack probability."
+  },
+  {
+    "alert_id": "ALT-2026-002",
+    "rule_id": "RULE-AWS-002",
+    "rule_name": "IAM Administrator Policy Attached to User",
+    "severity": "CRITICAL",
+    "mitre_tactic": "Privilege Escalation",
+    "mitre_technique": "T1078.004",
+    "source_ip": "10.0.1.20",
+    "target_user": "dev-intern",
+    "target_resource": "arn:aws:iam::123456789012:policy/AdministratorAccess",
+    "description": "AdministratorAccess policy was attached to user dev-intern from internal IP 10.0.1.20",
+    "risk_score": 95,
+    "timestamp": "2026-10-17T14:22:00Z",
+    "evidence": {
+      "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess"
+    },
+    "status": "INVESTIGATING",
+    "id": "ALT-2026-002",
+    "data_source": "demo",
+    "risk_source": "sample_priority",
+    "risk_explanation": "Curated sample case priority; not an attack probability."
+  },
+  {
+    "alert_id": "ALT-2026-003",
+    "rule_id": "RULE-WIN-001",
+    "rule_name": "Windows User Account Created \u2014 Review Required",
+    "severity": "HIGH",
+    "mitre_tactic": "Persistence",
+    "mitre_technique": "T1136.001",
+    "source_ip": "10.0.1.20",
+    "target_user": "backdoor_admin",
+    "target_resource": "CORP-WIN-01",
+    "description": "Curated scenario: a new user account was created. Review authorization and the creator identity.",
+    "risk_score": 82,
+    "timestamp": "2026-11-01T18:10:00Z",
+    "evidence": {
+      "EventID": 4720,
+      "subject_user": "jdoe"
+    },
+    "status": "NEW",
+    "id": "ALT-2026-003",
+    "data_source": "demo",
+    "risk_source": "sample_priority",
+    "risk_explanation": "Curated sample case priority; not an attack probability."
+  },
+  {
+    "alert_id": "ALT-2026-004",
+    "rule_id": "RULE-NET-001",
+    "rule_name": "Anomalous Inbound Traffic on High-Risk Port",
+    "severity": "HIGH",
+    "mitre_tactic": "Initial Access",
+    "mitre_technique": "T1190",
+    "source_ip": "45.33.32.156",
+    "target_user": null,
+    "target_resource": "i-0a1b2c3d4e5f0001",
+    "description": "Inbound connection attempt on port 4444 (Metasploit default) from 45.33.32.156 rejected by NACL",
+    "risk_score": 78,
+    "timestamp": "2026-11-01T20:30:00Z",
+    "evidence": {
+      "dst_port": 4444,
+      "protocol": "TCP",
+      "action": "REJECT"
+    },
+    "status": "CONTAINED",
+    "id": "ALT-2026-004",
+    "data_source": "demo",
+    "risk_source": "sample_priority",
+    "risk_explanation": "Curated sample case priority; not an attack probability."
+  },
+  {
+    "alert_id": "ALT-2026-005",
+    "rule_id": "RULE-S3-001",
+    "rule_name": "Large Successful Read from Sensitive S3 Storage",
+    "severity": "CRITICAL",
+    "mitre_tactic": "Exfiltration",
+    "mitre_technique": "T1567.002",
+    "source_ip": "198.51.100.99",
+    "target_user": "anonymous",
+    "target_resource": "s3://cloudshield-customer-pii-vault",
+    "description": "Curated scenario: a 15 MiB object read from a sensitive bucket requires investigation; authorization is unverified.",
+    "risk_score": 98,
+    "timestamp": "2026-11-02T02:15:00Z",
+    "evidence": {
+      "bucket": "cloudshield-customer-pii-vault",
+      "bytes": 15728640,
+      "sensitive": true,
+      "outcome": "success"
+    },
+    "status": "NEW",
+    "id": "ALT-2026-005",
+    "data_source": "demo",
+    "risk_source": "sample_priority",
+    "risk_explanation": "Curated sample case priority; not an attack probability.",
+    "asset_id": "production-customer-pii-vault"
+  }
+]

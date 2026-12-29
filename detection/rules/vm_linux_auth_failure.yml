@@ -1,0 +1,16 @@
+id: RULE-VM-LINUX-AUTH-FAIL
+name: Linux Multiple Authentication Failures (Local / PAM)
+severity: MEDIUM
+mitre_tactic: Credential Access
+mitre_technique: T1110
+description: Multiple failed authentication attempts on Linux host via PAM or local login within one minute.
+condition:
+  dataset: syslog
+  action: user_login
+  outcome: failure
+threshold:
+  field: source.ip
+  count: 2
+  time_window_seconds: 60
+suppression_seconds: 60
+enabled: true

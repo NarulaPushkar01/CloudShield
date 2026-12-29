@@ -1,0 +1,25 @@
+================================================================================
+ATTACK DEMO: PRIVILEGED ACCOUNT FAILED LOGIN (ROOT / ADMIN SPRAY)
+================================================================================
+MITRE Tactic:    Credential Access
+MITRE Technique: T1078.003 (Valid Accounts: Local Accounts)
+Rule Triggered:  RULE-VM-LINUX-PRIV-FAIL (Severity: HIGH)
+Condition:       Even ONE single failed authentication attempt targeting
+                 root, kali, admin, or administrator!
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE:
+--------------------------------------------------------------------------------
+[Option 1: Over SSH from Remote Machine / Kali]
+sshpass -p "HackerPassword123" ssh -o StrictHostKeyChecking=no root@<TARGET_IP>
+
+[Option 2: Run directly inside the Linux VM Terminal]
+su root
+(Type any incorrect password and hit Enter)
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD:
+--------------------------------------------------------------------------------
+1. This rule fires INSTANTLY on just 1 attempt because targeting 'root' is high risk.
+2. The "Credential Access" column triggers: "Linux Failed Authentication for Privileged Account (root/kali/admin)".
+3. Show the evaluators that CloudShield distinguishes between normal users and root account attacks!

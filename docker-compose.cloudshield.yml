@@ -1,0 +1,96 @@
+# Standalone isolated VM laboratory stack. Do not expose broker/Redis/ES to the LAN.
+name: cloudshield
+x-api: &api
+  build:
+    context: .
+    dockerfile: dashboard/api/Dockerfile
+  environment: &environment
+    CLOUDSHIELD_MODE: live
+    CLOUDSHIELD_DB: /data/cloudshield.db
+    CLOUDSHIELD_PIPELINE: kafka
+    CLOUDSHIELD_LAB_HTTP: 'true'
+    CLOUDSHIELD_SECURE_COOKIES: 'false'
+    CLOUDSHIELD_ALLOWED_ORIGINS: ${CLOUDSHIELD_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001,*}
+    KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    REDIS_URL: redis://redis:6379/0
+    ELASTICSEARCH_HOST: http://elasticsearch:9200
+    ES_INDEX_LOGS: siem-logs
+    CLOUDSHIELD_ALLOW_LIVE_ACTIONS: ${CLOUDSHIELD_ALLOW_LIVE_ACTIONS:-false}
+    CLOUDSHIELD_ALLOW_AUTORESPONSE: ${CLOUDSHIELD_ALLOW_AUTORESPONSE:-false}
+    CLOUDSHIELD_WAF_TARGETS: ${CLOUDSHIELD_WAF_TARGETS:-}
+    CLOUDSHIELD_RESPONSE_PROTECTED_IPS: ${CLOUDSHIELD_RESPONSE_PROTECTED_IPS:-127.0.0.0/8,::1/128}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    GEMINI_MODEL: ${GEMINI_MODEL:-}
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+    AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+  volumes: ["cloudshield-data:/data"]
+  restart: unless-stopped
+  depends_on:
+    kafka: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    elasticsearch: {condition: service_healthy}
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
+    volumes: ["kafka-data:/tmp/kraft-combined-logs"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+  redis:
+    image: redis:7.4.2-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "always"]
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.3
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'false'
+      ES_JAVA_OPTS: '-Xms512m -Xmx512m'
+    volumes: ["es-data:/usr/share/elasticsearch/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9200/_cluster/health >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+  dashboard-api:
+    <<: *api
+    command: ["sh", "-c", "python scripts/setup_elasticsearch.py && exec uvicorn dashboard.api.src.main:app --host 0.0.0.0 --port 8000 --workers 1 --no-proxy-headers"]
+    expose: ["8000"]
+  detection-worker:
+    <<: *api
+    command: ["python", "scripts/run_pipeline.py"]
+  soar-listener:
+    <<: *api
+    command: ["python", "scripts/run_soar.py"]
+  dashboard-frontend:
+    build: ./dashboard/frontend
+    ports: ["${CLOUDSHIELD_BIND_IP:-0.0.0.0}:${CLOUDSHIELD_PORT:-3001}:3000"]
+    depends_on: [dashboard-api]
+    restart: unless-stopped
+volumes:
+  cloudshield-data:
+  kafka-data:
+  redis-data:
+  es-data:

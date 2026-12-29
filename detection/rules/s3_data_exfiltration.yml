@@ -1,0 +1,19 @@
+id: RULE-S3-001
+name: Large Successful Read from Sensitive S3 Storage
+severity: CRITICAL
+mitre_tactic: Exfiltration
+mitre_technique: T1567.002
+description: Flags a successful object read of at least 10 MiB from a classified sensitive bucket; analyst validation is required.
+
+condition:
+  dataset: s3_access
+  action: s3_rest_get_object
+  outcome: success
+  aws.s3.sensitive: true
+  network.bytes:
+    gte: 10485760
+
+threshold:
+  field: source.ip
+  count: 1
+  time_window_seconds: 60

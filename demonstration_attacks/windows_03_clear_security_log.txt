@@ -1,0 +1,21 @@
+================================================================================
+ATTACK DEMO: WINDOWS AUDIT LOG CLEARING (DEFENSE EVASION)
+================================================================================
+MITRE Tactic:    Defense Evasion
+MITRE Technique: T1070.001 (Clear Windows Event Logs)
+Windows Event:   Event ID 1102 (The audit log was cleared)
+Condition:       1 audit log cleared event.
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE:
+--------------------------------------------------------------------------------
+Open PowerShell as ADMINISTRATOR on Windows, and run:
+
+wevtutil cl Security
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD:
+--------------------------------------------------------------------------------
+1. Windows Event Viewer records Event ID 1102: "The audit log was cleared by user...".
+2. The endpoint agent normalizes this into action 'audit_log_cleared'.
+3. The dashboard alerts under Defense Evasion that the Windows Security audit log was wiped!

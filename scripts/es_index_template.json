@@ -1,0 +1,92 @@
+{
+  "index_patterns": [
+    "siem-logs*"
+  ],
+  "template": {
+    "mappings": {
+      "properties": {
+        "tenant_id": {
+          "type": "keyword"
+        },
+        "environment_id": {
+          "type": "keyword"
+        },
+        "@timestamp": {
+          "type": "date"
+        },
+        "event": {
+          "properties": {
+            "id": {
+              "type": "keyword"
+            },
+            "dataset": {
+              "type": "keyword"
+            },
+            "action": {
+              "type": "keyword"
+            },
+            "outcome": {
+              "type": "keyword"
+            },
+            "ingested": {
+              "type": "date"
+            }
+          }
+        },
+        "source": {
+          "properties": {
+            "ip": {
+              "type": "ip"
+            }
+          }
+        },
+        "user": {
+          "properties": {
+            "name": {
+              "type": "keyword"
+            }
+          }
+        },
+        "source_id": {
+          "type": "keyword"
+        },
+        "id": {
+          "type": "keyword"
+        },
+        "original_event_id": {
+          "type": "keyword"
+        },
+        "asset_id": {
+          "type": "keyword"
+        },
+        "raw_sha256": {
+          "type": "keyword"
+        },
+        "raw_event_json": {
+          "type": "text",
+          "index": false
+        },
+        "simulation": {
+          "type": "boolean"
+        },
+        "host": {
+          "properties": {
+            "name": {
+              "type": "keyword"
+            }
+          }
+        },
+        "destination": {
+          "properties": {
+            "ip": {
+              "type": "ip"
+            },
+            "port": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

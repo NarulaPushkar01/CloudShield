@@ -1,0 +1,8 @@
+{
+  "server": "http://127.0.0.1:3000",
+  "os": "windows",
+  "token_file": "agent.token",
+  "spool": "agent-state.db",
+  "interval": 5,
+  "lab_http": true
+}

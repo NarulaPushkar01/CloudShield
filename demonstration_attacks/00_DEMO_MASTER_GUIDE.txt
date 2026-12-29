@@ -1,0 +1,81 @@
+================================================================================
+          CLOUDSHIELD SIEM - LIVE DEMONSTRATION CHEAT SHEET (ALL ATTACKS)
+================================================================================
+
+[BEFORE YOU START THE DEMO]
+1. Open the CloudShield Dashboard in your browser: http://localhost:3000
+2. Go to "Endpoints" tab -> Make sure your Linux and Windows machines show "ONLINE".
+3. Keep the "MITRE ATT&CK Matrix" dashboard page visible on your main screen.
+
+================================================================================
+LINUX ATTACKS (Run on Kali or Target Linux Terminal)
+================================================================================
+
+[Attack L1: SSH Brute Force - T1110.001]
+Target Rule: RULE-VM-LINUX (Credential Access)
+Command:
+for i in {1..6}; do sshpass -p "WrongPassword$i" ssh -o StrictHostKeyChecking=no testuser@<LINUX_IP>; done
+Or using Hydra:
+hydra -l testuser -P /usr/share/wordlists/metasploit/unix_passwords.txt ssh://<LINUX_IP> -t 4
+
+[Attack L2: Privileged Account Failed Login - T1078.003]
+Target Rule: RULE-VM-LINUX-PRIV-FAIL (Credential Access - Fires on 1 Attempt!)
+Command:
+sshpass -p "HackerPass123" ssh -o StrictHostKeyChecking=no root@<LINUX_IP>
+Or on target:
+su root (type wrong password)
+
+[Attack L3: Sudo Authentication Failure - T1548.003]
+Target Rule: RULE-VM-LINUX-SUDO-FAIL (Privilege Escalation)
+Command on Linux Target:
+sudo -k && sudo whoami (type wrong password)
+
+[Attack L4: Root Interactive Shell Escalation - T1548.003]
+Target Rule: RULE-VM-LINUX-SUDO-SHELL (Privilege Escalation)
+Command on Linux Target:
+sudo /bin/bash
+
+[Attack L5: Backdoor User Account Creation - T1136.001]
+Target Rule: RULE-VM-LINUX-USER-ADD (Persistence)
+Command on Linux Target:
+sudo useradd -m backdoor_hacker
+Cleanup: sudo userdel -r backdoor_hacker
+
+[Attack L6: Log Tampering Evidence Deletion - T1070.002]
+Target Rule: RULE-VM-LINUX-LOG-CLEAR (Defense Evasion - CRITICAL)
+Command on Linux Target:
+logger "audit_log_cleared: /var/log/auth.log cleared"
+
+[Attack L7: FULL ATTACK CHAIN - T1548.003]
+Target Rule: CHAIN-LINUX-LOGIN-SUDO (Triggers Automated SOAR Host Isolation!)
+Run within 300 seconds:
+Step 1: sshpass -p "WrongPass" ssh -o StrictHostKeyChecking=no user1@<LINUX_IP>
+Step 2: sshpass -p "CorrectPass" ssh -o StrictHostKeyChecking=no user1@<LINUX_IP>
+Step 3: sudo whoami
+
+================================================================================
+WINDOWS ATTACKS (Run on Windows PowerShell as Administrator)
+================================================================================
+
+[Attack W1: Repeated Failed Logons - T1110.001]
+Target Rule: RULE-VM-WINDOWS (Credential Access)
+PowerShell Command:
+1..6 | ForEach-Object { net use \\localhost\IPC$ /user:Attacker$_ WrongPassword123! }
+
+[Attack W2: Backdoor User Account Creation - T1136.001]
+Target Rule: RULE-WIN-001 (Persistence)
+PowerShell Command:
+net user BackdoorHacker P@ssw0rd999! /add
+Cleanup: net user BackdoorHacker /delete
+
+[Attack W3: Clear Windows Security Log - T1070.001]
+Target Rule: Event ID 1102 (Defense Evasion)
+PowerShell Command:
+wevtutil cl Security
+
+[Attack W4: FULL ATTACK CHAIN - T1059]
+Target Rule: CHAIN-WINDOWS-LOGIN-PROCESS (Execution)
+Run within 300 seconds:
+Step 1: net use \\127.0.0.1\IPC$ /user:Attacker BadPass!
+Step 2: net use \\127.0.0.1\IPC$
+Step 3: Start-Process cmd.exe -ArgumentList "/c whoami /priv"

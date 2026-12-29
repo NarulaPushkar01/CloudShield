@@ -1,0 +1,16 @@
+id: RULE-VM-LINUX-LOG-CLEAR
+name: Linux System Audit Log Cleared or Tampered
+severity: CRITICAL
+mitre_tactic: Defense Evasion
+mitre_technique: T1070.002
+description: Detected attempt to clear, truncate, or remove system authentication logs.
+condition:
+  dataset: syslog
+  action: audit_log_cleared
+  outcome: success
+threshold:
+  field: host.name
+  count: 1
+  time_window_seconds: 60
+suppression_seconds: 60
+enabled: true

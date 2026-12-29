@@ -1,0 +1,17 @@
+id: RULE-AWS-002
+name: IAM Administrator Policy Attached to User
+severity: CRITICAL
+mitre_tactic: Privilege Escalation
+mitre_technique: T1078.004
+description: Flags attachment of AdministratorAccess policy to an IAM user
+
+condition:
+  dataset: cloudtrail
+  action: AttachUserPolicy
+  outcome: success
+  aws.policy_arn: arn:aws:iam::aws:policy/AdministratorAccess
+
+threshold:
+  field: source.ip
+  count: 1
+  time_window_seconds: 30

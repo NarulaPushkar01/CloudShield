@@ -1,0 +1,18 @@
+id: RULE-NET-001
+name: Anomalous Inbound Traffic on High-Risk Port (RDP / Metasploit)
+severity: HIGH
+mitre_tactic: Initial Access
+mitre_technique: T1190
+description: Detects network traffic targeting high-risk remote management or C2 ports (3389, 4444)
+
+condition:
+  dataset: vpc_flow
+  action: network_reject
+  outcome: failure
+  destination.port:
+    in: [3389, 4444]
+
+threshold:
+  field: source.ip
+  count: 1
+  time_window_seconds: 30

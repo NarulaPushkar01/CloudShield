@@ -1,0 +1,32 @@
+- id: CHAIN-LINUX-LOGIN-SUDO
+  name: Linux failed login followed by access and sudo
+  severity: HIGH
+  mitre_tactic: Privilege Escalation
+  mitre_technique: T1548.003
+  group_by: user.name
+  window_seconds: 300
+  steps:
+    - {dataset: syslog, action: ssh_login, outcome: failure}
+    - {dataset: syslog, action: ssh_login, outcome: success}
+    - {dataset: syslog, action: sudo_command, outcome: success}
+- id: CHAIN-WINDOWS-LOGIN-PROCESS
+  name: Windows failed login followed by access and process creation
+  severity: HIGH
+  mitre_tactic: Execution
+  mitre_technique: T1059
+  group_by: user.name
+  window_seconds: 300
+  steps:
+    - {dataset: windows_events, action: windows_logon, outcome: failure}
+    - {dataset: windows_events, action: windows_logon, outcome: success}
+    - {dataset: windows_events, action: process_created, outcome: success}
+- id: CHAIN-AWS-PRIVILEGE-LOGGING
+  name: AWS policy attachment followed by cloud logging stop
+  severity: CRITICAL
+  mitre_tactic: Defense Impairment
+  mitre_technique: T1685.002
+  group_by: user.name
+  window_seconds: 600
+  steps:
+    - {dataset: cloudtrail, action: AttachUserPolicy, outcome: success}
+    - {dataset: cloudtrail, action: StopLogging, outcome: success}

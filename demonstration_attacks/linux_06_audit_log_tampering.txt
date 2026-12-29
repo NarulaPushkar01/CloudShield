@@ -1,0 +1,24 @@
+================================================================================
+ATTACK DEMO: AUDIT LOG TAMPERING & DEFENSE EVASION
+================================================================================
+MITRE Tactic:    Defense Evasion
+MITRE Technique: T1070.002 (Indicator Removal: Clear Linux Logs)
+Rule Triggered:  RULE-VM-LINUX-LOG-CLEAR (Severity: CRITICAL)
+Condition:       Detection of audit_log_cleared event or log truncation.
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE:
+--------------------------------------------------------------------------------
+Open terminal on the Linux victim machine and paste:
+
+logger "audit_log_cleared: /var/log/auth.log cleared by root"
+
+(Or execute actual log clearing simulation):
+sudo sh -c '> /var/log/auth.log && logger "audit_log_cleared"'
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD:
+--------------------------------------------------------------------------------
+1. Look at the "Defense Evasion" column on the dashboard.
+2. A CRITICAL red alert badge appears: "Linux System Audit Log Cleared or Tampered".
+3. Explain to the evaluators: When attackers break in, they always try to wipe evidence. CloudShield alerts on log tampering immediately.

@@ -1,0 +1,16 @@
+id: RULE-VM-LINUX-SU-FAIL
+name: Linux Unauthorized Su Switch User Failure
+severity: HIGH
+mitre_tactic: Privilege Escalation
+mitre_technique: T1548.003
+description: Failed attempt to switch user or elevate to root using su command.
+condition:
+  dataset: syslog
+  action: su_elevation
+  outcome: failure
+threshold:
+  field: user.name
+  count: 1
+  time_window_seconds: 60
+suppression_seconds: 60
+enabled: true

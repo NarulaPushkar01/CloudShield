@@ -1,0 +1,20 @@
+{
+  "eventVersion": "1.08",
+  "userIdentity": {
+    "type": "IAMUser",
+    "principalId": "AIDAEXAMPLE6E7MXQG930",
+    "arn": "arn:aws:iam::123456789012:user/Alice",
+    "accountId": "123456789012",
+    "userName": "Alice"
+  },
+  "eventTime": "2026-10-17T12:00:00Z",
+  "eventSource": "signin.amazonaws.com",
+  "eventName": "ConsoleLogin",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "198.51.100.25",
+  "userAgent": "Mozilla/5.0",
+  "errorMessage": "Failed authentication",
+  "responseElements": {
+    "ConsoleLogin": "Failure"
+  }
+}

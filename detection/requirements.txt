@@ -1,0 +1,7 @@
+pyyaml>=6.0.1
+pydantic>=2.5.0
+redis>=5.0.1
+pytest>=7.4.0
+
+kafka-python-ng>=2.2.0
+elasticsearch==8.19.3

@@ -1,0 +1,16 @@
+id: RULE-WIN-002
+name: Explicit Credential Logon — Investigation Signal
+severity: HIGH
+mitre_tactic: Lateral Movement
+mitre_technique: T1550.002
+description: Flags explicit alternative credential use (EventID 4648); this alone does not prove pass-the-hash.
+
+condition:
+  dataset: windows_events
+  action: explicit_credential_logon
+  outcome: unknown
+
+threshold:
+  field: source.ip
+  count: 1
+  time_window_seconds: 60

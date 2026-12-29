@@ -1,0 +1,827 @@
+{
+  "total_paths": 21,
+  "paths": [
+    {
+      "entry_point": "i-0a1b2c3d4e5f0001",
+      "entry_name": "Prod-Web-Server-01",
+      "target": "rds-customer-pii-postgres",
+      "target_name": "Production-Customer-DB",
+      "hop_count": 2,
+      "path": [
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "rds-customer-pii-postgres"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "queries_db",
+          "port": 5432
+        }
+      ],
+      "risk_level": "CRITICAL"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0001",
+      "entry_name": "Prod-Web-Server-01",
+      "target": "rds-customer-pii-postgres",
+      "target_name": "Production-Customer-DB",
+      "hop_count": 3,
+      "path": [
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "secrets-db-master-creds",
+        "rds-customer-pii-postgres"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "secrets-db-master-creds",
+          "to_name": "RDS-Postgres-MasterCredentials",
+          "relation": "reads_secret",
+          "port": 443
+        },
+        {
+          "from": "secrets-db-master-creds",
+          "from_name": "RDS-Postgres-MasterCredentials",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "authenticates_with",
+          "port": 5432
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0001",
+      "entry_name": "Prod-Web-Server-01",
+      "target": "subnet-db-1a",
+      "target_name": "Isolated-Database-Subnet",
+      "hop_count": 3,
+      "path": [
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "rds-customer-pii-postgres",
+        "subnet-db-1a"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "queries_db",
+          "port": 5432
+        },
+        {
+          "from": "rds-customer-pii-postgres",
+          "from_name": "Production-Customer-DB",
+          "to": "subnet-db-1a",
+          "to_name": "Isolated-Database-Subnet",
+          "relation": "in_subnet",
+          "port": null
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0001",
+      "entry_name": "Prod-Web-Server-01",
+      "target": "subnet-db-1a",
+      "target_name": "Isolated-Database-Subnet",
+      "hop_count": 4,
+      "path": [
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "secrets-db-master-creds",
+        "rds-customer-pii-postgres",
+        "subnet-db-1a"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "secrets-db-master-creds",
+          "to_name": "RDS-Postgres-MasterCredentials",
+          "relation": "reads_secret",
+          "port": 443
+        },
+        {
+          "from": "secrets-db-master-creds",
+          "from_name": "RDS-Postgres-MasterCredentials",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "authenticates_with",
+          "port": 5432
+        },
+        {
+          "from": "rds-customer-pii-postgres",
+          "from_name": "Production-Customer-DB",
+          "to": "subnet-db-1a",
+          "to_name": "Isolated-Database-Subnet",
+          "relation": "in_subnet",
+          "port": null
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0001",
+      "entry_name": "Prod-Web-Server-01",
+      "target": "rds-billing-mysql",
+      "target_name": "Billing-Ledger-DB",
+      "hop_count": 2,
+      "path": [
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "rds-billing-mysql"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "rds-billing-mysql",
+          "to_name": "Billing-Ledger-DB",
+          "relation": "queries_db",
+          "port": 3306
+        }
+      ],
+      "risk_level": "CRITICAL"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0001",
+      "entry_name": "Prod-Web-Server-01",
+      "target": "production-customer-pii-vault",
+      "target_name": "Customer-PII-S3-Vault",
+      "hop_count": 2,
+      "path": [
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "production-customer-pii-vault"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "production-customer-pii-vault",
+          "to_name": "Customer-PII-S3-Vault",
+          "relation": "exfiltrates_access",
+          "port": 443
+        }
+      ],
+      "risk_level": "CRITICAL"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0001",
+      "entry_name": "Prod-Web-Server-01",
+      "target": "secrets-db-master-creds",
+      "target_name": "RDS-Postgres-MasterCredentials",
+      "hop_count": 2,
+      "path": [
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "secrets-db-master-creds"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "secrets-db-master-creds",
+          "to_name": "RDS-Postgres-MasterCredentials",
+          "relation": "reads_secret",
+          "port": 443
+        }
+      ],
+      "risk_level": "CRITICAL"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "rds-customer-pii-postgres",
+      "target_name": "Production-Customer-DB",
+      "hop_count": 3,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "rds-customer-pii-postgres"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0001",
+          "to_name": "Prod-Web-Server-01",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "queries_db",
+          "port": 5432
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "rds-customer-pii-postgres",
+      "target_name": "Production-Customer-DB",
+      "hop_count": 4,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "secrets-db-master-creds",
+        "rds-customer-pii-postgres"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0001",
+          "to_name": "Prod-Web-Server-01",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "secrets-db-master-creds",
+          "to_name": "RDS-Postgres-MasterCredentials",
+          "relation": "reads_secret",
+          "port": 443
+        },
+        {
+          "from": "secrets-db-master-creds",
+          "from_name": "RDS-Postgres-MasterCredentials",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "authenticates_with",
+          "port": 5432
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "rds-customer-pii-postgres",
+      "target_name": "Production-Customer-DB",
+      "hop_count": 2,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0002",
+        "rds-customer-pii-postgres"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "queries_db",
+          "port": 5432
+        }
+      ],
+      "risk_level": "CRITICAL"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "rds-customer-pii-postgres",
+      "target_name": "Production-Customer-DB",
+      "hop_count": 3,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0002",
+        "secrets-db-master-creds",
+        "rds-customer-pii-postgres"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "secrets-db-master-creds",
+          "to_name": "RDS-Postgres-MasterCredentials",
+          "relation": "reads_secret",
+          "port": 443
+        },
+        {
+          "from": "secrets-db-master-creds",
+          "from_name": "RDS-Postgres-MasterCredentials",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "authenticates_with",
+          "port": 5432
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "subnet-db-1a",
+      "target_name": "Isolated-Database-Subnet",
+      "hop_count": 4,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "rds-customer-pii-postgres",
+        "subnet-db-1a"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0001",
+          "to_name": "Prod-Web-Server-01",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "queries_db",
+          "port": 5432
+        },
+        {
+          "from": "rds-customer-pii-postgres",
+          "from_name": "Production-Customer-DB",
+          "to": "subnet-db-1a",
+          "to_name": "Isolated-Database-Subnet",
+          "relation": "in_subnet",
+          "port": null
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "subnet-db-1a",
+      "target_name": "Isolated-Database-Subnet",
+      "hop_count": 5,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "secrets-db-master-creds",
+        "rds-customer-pii-postgres",
+        "subnet-db-1a"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0001",
+          "to_name": "Prod-Web-Server-01",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "secrets-db-master-creds",
+          "to_name": "RDS-Postgres-MasterCredentials",
+          "relation": "reads_secret",
+          "port": 443
+        },
+        {
+          "from": "secrets-db-master-creds",
+          "from_name": "RDS-Postgres-MasterCredentials",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "authenticates_with",
+          "port": 5432
+        },
+        {
+          "from": "rds-customer-pii-postgres",
+          "from_name": "Production-Customer-DB",
+          "to": "subnet-db-1a",
+          "to_name": "Isolated-Database-Subnet",
+          "relation": "in_subnet",
+          "port": null
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "subnet-db-1a",
+      "target_name": "Isolated-Database-Subnet",
+      "hop_count": 3,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0002",
+        "rds-customer-pii-postgres",
+        "subnet-db-1a"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "queries_db",
+          "port": 5432
+        },
+        {
+          "from": "rds-customer-pii-postgres",
+          "from_name": "Production-Customer-DB",
+          "to": "subnet-db-1a",
+          "to_name": "Isolated-Database-Subnet",
+          "relation": "in_subnet",
+          "port": null
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "subnet-db-1a",
+      "target_name": "Isolated-Database-Subnet",
+      "hop_count": 4,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0002",
+        "secrets-db-master-creds",
+        "rds-customer-pii-postgres",
+        "subnet-db-1a"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "secrets-db-master-creds",
+          "to_name": "RDS-Postgres-MasterCredentials",
+          "relation": "reads_secret",
+          "port": 443
+        },
+        {
+          "from": "secrets-db-master-creds",
+          "from_name": "RDS-Postgres-MasterCredentials",
+          "to": "rds-customer-pii-postgres",
+          "to_name": "Production-Customer-DB",
+          "relation": "authenticates_with",
+          "port": 5432
+        },
+        {
+          "from": "rds-customer-pii-postgres",
+          "from_name": "Production-Customer-DB",
+          "to": "subnet-db-1a",
+          "to_name": "Isolated-Database-Subnet",
+          "relation": "in_subnet",
+          "port": null
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "rds-billing-mysql",
+      "target_name": "Billing-Ledger-DB",
+      "hop_count": 3,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "rds-billing-mysql"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0001",
+          "to_name": "Prod-Web-Server-01",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "rds-billing-mysql",
+          "to_name": "Billing-Ledger-DB",
+          "relation": "queries_db",
+          "port": 3306
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "rds-billing-mysql",
+      "target_name": "Billing-Ledger-DB",
+      "hop_count": 2,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0002",
+        "rds-billing-mysql"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "rds-billing-mysql",
+          "to_name": "Billing-Ledger-DB",
+          "relation": "queries_db",
+          "port": 3306
+        }
+      ],
+      "risk_level": "CRITICAL"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "production-customer-pii-vault",
+      "target_name": "Customer-PII-S3-Vault",
+      "hop_count": 3,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "production-customer-pii-vault"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0001",
+          "to_name": "Prod-Web-Server-01",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "production-customer-pii-vault",
+          "to_name": "Customer-PII-S3-Vault",
+          "relation": "exfiltrates_access",
+          "port": 443
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "production-customer-pii-vault",
+      "target_name": "Customer-PII-S3-Vault",
+      "hop_count": 2,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0002",
+        "production-customer-pii-vault"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "production-customer-pii-vault",
+          "to_name": "Customer-PII-S3-Vault",
+          "relation": "exfiltrates_access",
+          "port": 443
+        }
+      ],
+      "risk_level": "CRITICAL"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "secrets-db-master-creds",
+      "target_name": "RDS-Postgres-MasterCredentials",
+      "hop_count": 3,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0001",
+        "i-0a1b2c3d4e5f0002",
+        "secrets-db-master-creds"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0001",
+          "to_name": "Prod-Web-Server-01",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0001",
+          "from_name": "Prod-Web-Server-01",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "routes_traffic",
+          "port": 8080
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "secrets-db-master-creds",
+          "to_name": "RDS-Postgres-MasterCredentials",
+          "relation": "reads_secret",
+          "port": 443
+        }
+      ],
+      "risk_level": "HIGH"
+    },
+    {
+      "entry_point": "i-0a1b2c3d4e5f0003",
+      "entry_name": "Dev-JumpHost-Bastion",
+      "target": "secrets-db-master-creds",
+      "target_name": "RDS-Postgres-MasterCredentials",
+      "hop_count": 2,
+      "path": [
+        "i-0a1b2c3d4e5f0003",
+        "i-0a1b2c3d4e5f0002",
+        "secrets-db-master-creds"
+      ],
+      "hops": [
+        {
+          "from": "i-0a1b2c3d4e5f0003",
+          "from_name": "Dev-JumpHost-Bastion",
+          "to": "i-0a1b2c3d4e5f0002",
+          "to_name": "Prod-API-Backend",
+          "relation": "ssh_management",
+          "port": 22
+        },
+        {
+          "from": "i-0a1b2c3d4e5f0002",
+          "from_name": "Prod-API-Backend",
+          "to": "secrets-db-master-creds",
+          "to_name": "RDS-Postgres-MasterCredentials",
+          "relation": "reads_secret",
+          "port": 443
+        }
+      ],
+      "risk_level": "CRITICAL"
+    }
+  ]
+}

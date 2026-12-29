@@ -1,0 +1,297 @@
+{
+  "metadata": {
+    "account_id": "123456789012",
+    "region": "us-east-1",
+    "environment": "Production",
+    "scan_time": "2026-11-05T12:52:05.264482+00:00"
+  },
+  "compute": [
+    {
+      "id": "i-0a1b2c3d4e5f0001",
+      "name": "Prod-Web-Server-01",
+      "type": "compute",
+      "instance_type": "t3.medium",
+      "private_ip": "10.0.1.15",
+      "public_ip": "54.210.10.15",
+      "security_groups": [
+        "sg-web-ingress",
+        "sg-egress-internal"
+      ],
+      "iam_role": "WebInstanceAppRole",
+      "environment": "prod",
+      "criticality": "HIGH",
+      "subnet_id": "subnet-public-1a"
+    },
+    {
+      "id": "i-0a1b2c3d4e5f0002",
+      "name": "Prod-API-Backend",
+      "type": "compute",
+      "instance_type": "m5.large",
+      "private_ip": "10.0.2.20",
+      "public_ip": null,
+      "security_groups": [
+        "sg-api-internal"
+      ],
+      "iam_role": "BackendWorkerRole",
+      "environment": "prod",
+      "criticality": "HIGH",
+      "subnet_id": "subnet-app-1a"
+    },
+    {
+      "id": "i-0a1b2c3d4e5f0003",
+      "name": "Dev-JumpHost-Bastion",
+      "type": "compute",
+      "instance_type": "t2.micro",
+      "private_ip": "10.0.0.1",
+      "public_ip": "54.210.99.100",
+      "security_groups": [
+        "sg-bastion-ssh"
+      ],
+      "iam_role": "DevReadOnlyRole",
+      "environment": "dev",
+      "criticality": "MEDIUM",
+      "subnet_id": "subnet-public-1b"
+    }
+  ],
+  "databases": [
+    {
+      "id": "rds-customer-pii-postgres",
+      "name": "Production-Customer-DB",
+      "type": "database",
+      "engine": "postgres",
+      "endpoint": "prod-customer-db.c9ak1234.us-east-1.rds.amazonaws.com",
+      "private_ip": "10.0.3.50",
+      "port": 5432,
+      "security_groups": [
+        "sg-rds-internal"
+      ],
+      "environment": "prod",
+      "criticality": "CRITICAL",
+      "subnet_id": "subnet-db-1a"
+    },
+    {
+      "id": "rds-billing-mysql",
+      "name": "Billing-Ledger-DB",
+      "type": "database",
+      "engine": "mysql",
+      "endpoint": "billing-ledger.c9ak1234.us-east-1.rds.amazonaws.com",
+      "private_ip": "10.0.3.51",
+      "port": 3306,
+      "security_groups": [
+        "sg-rds-internal"
+      ],
+      "environment": "prod",
+      "criticality": "CRITICAL",
+      "subnet_id": "subnet-db-1b"
+    }
+  ],
+  "storage": [
+    {
+      "id": "production-customer-pii-vault",
+      "name": "Customer-PII-S3-Vault",
+      "type": "storage",
+      "arn": "arn:aws:s3:::production-customer-pii-vault",
+      "encryption": "AES256",
+      "public_access_blocked": true,
+      "environment": "prod",
+      "criticality": "CRITICAL"
+    },
+    {
+      "id": "prod-app-assets",
+      "name": "Public-Web-Assets",
+      "type": "storage",
+      "arn": "arn:aws:s3:::prod-app-assets",
+      "encryption": "AES256",
+      "public_access_blocked": false,
+      "environment": "prod",
+      "criticality": "LOW"
+    },
+    {
+      "id": "internal-audit-backups",
+      "name": "Database-Backups-ColdStorage",
+      "type": "storage",
+      "arn": "arn:aws:s3:::internal-audit-backups",
+      "encryption": "aws:kms",
+      "public_access_blocked": true,
+      "environment": "prod",
+      "criticality": "HIGH"
+    }
+  ],
+  "iam": [
+    {
+      "id": "role-web-instance",
+      "name": "WebInstanceAppRole",
+      "type": "iam",
+      "arn": "arn:aws:iam::123456789012:role/WebInstanceAppRole",
+      "policies": [
+        "AmazonS3ReadOnlyAccess",
+        "CloudWatchAgentServerPolicy"
+      ],
+      "environment": "prod",
+      "criticality": "MEDIUM"
+    },
+    {
+      "id": "role-backend-worker",
+      "name": "BackendWorkerRole",
+      "type": "iam",
+      "arn": "arn:aws:iam::123456789012:role/BackendWorkerRole",
+      "policies": [
+        "AmazonRDSFullAccess",
+        "SensitiveS3ReadWritePolicy"
+      ],
+      "environment": "prod",
+      "criticality": "HIGH"
+    },
+    {
+      "id": "role-org-admin",
+      "name": "OrganizationAdministratorRole",
+      "type": "iam",
+      "arn": "arn:aws:iam::123456789012:role/OrganizationAdministratorRole",
+      "policies": [
+        "AdministratorAccess"
+      ],
+      "environment": "prod",
+      "criticality": "CRITICAL"
+    }
+  ],
+  "security_services": [
+    {
+      "id": "kms-customer-pii-key",
+      "name": "KMS-Customer-PII-MasterKey",
+      "type": "security",
+      "arn": "arn:aws:kms:us-east-1:123456789012:key/a1b2c3d4-e5f6-7890",
+      "environment": "prod",
+      "criticality": "CRITICAL",
+      "description": "Customer PII encryption master key"
+    },
+    {
+      "id": "secrets-db-master-creds",
+      "name": "RDS-Postgres-MasterCredentials",
+      "type": "security",
+      "arn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db/master",
+      "environment": "prod",
+      "criticality": "CRITICAL",
+      "description": "Production database administrator credentials"
+    }
+  ],
+  "networks": [
+    {
+      "id": "vpc-prod-main",
+      "name": "Production-VPC-Main",
+      "type": "network",
+      "cidr": "10.0.0.0/16",
+      "environment": "prod",
+      "criticality": "HIGH"
+    },
+    {
+      "id": "subnet-public-1a",
+      "name": "Public-DMZ-Subnet",
+      "type": "network",
+      "cidr": "10.0.1.0/24",
+      "environment": "prod",
+      "criticality": "MEDIUM"
+    },
+    {
+      "id": "subnet-app-1a",
+      "name": "Private-App-Subnet",
+      "type": "network",
+      "cidr": "10.0.2.0/24",
+      "environment": "prod",
+      "criticality": "HIGH"
+    },
+    {
+      "id": "subnet-db-1a",
+      "name": "Isolated-Database-Subnet",
+      "type": "network",
+      "cidr": "10.0.3.0/24",
+      "environment": "prod",
+      "criticality": "CRITICAL"
+    }
+  ],
+  "network_rules": [
+    {
+      "from": "i-0a1b2c3d4e5f0001",
+      "to": "i-0a1b2c3d4e5f0002",
+      "port": 8080,
+      "protocol": "tcp",
+      "relation": "routes_traffic"
+    },
+    {
+      "from": "i-0a1b2c3d4e5f0002",
+      "to": "rds-customer-pii-postgres",
+      "port": 5432,
+      "protocol": "tcp",
+      "relation": "queries_db"
+    },
+    {
+      "from": "i-0a1b2c3d4e5f0002",
+      "to": "rds-billing-mysql",
+      "port": 3306,
+      "protocol": "tcp",
+      "relation": "queries_db"
+    },
+    {
+      "from": "i-0a1b2c3d4e5f0001",
+      "to": "prod-app-assets",
+      "port": 443,
+      "protocol": "https",
+      "relation": "reads_storage"
+    },
+    {
+      "from": "i-0a1b2c3d4e5f0002",
+      "to": "production-customer-pii-vault",
+      "port": 443,
+      "protocol": "https",
+      "relation": "exfiltrates_access"
+    },
+    {
+      "from": "i-0a1b2c3d4e5f0003",
+      "to": "i-0a1b2c3d4e5f0001",
+      "port": 22,
+      "protocol": "ssh",
+      "relation": "ssh_management"
+    },
+    {
+      "from": "i-0a1b2c3d4e5f0003",
+      "to": "i-0a1b2c3d4e5f0002",
+      "port": 22,
+      "protocol": "ssh",
+      "relation": "ssh_management"
+    },
+    {
+      "from": "i-0a1b2c3d4e5f0002",
+      "to": "secrets-db-master-creds",
+      "port": 443,
+      "protocol": "https",
+      "relation": "reads_secret"
+    },
+    {
+      "from": "secrets-db-master-creds",
+      "to": "rds-customer-pii-postgres",
+      "port": 5432,
+      "protocol": "tcp",
+      "relation": "authenticates_with"
+    },
+    {
+      "from": "role-backend-worker",
+      "to": "kms-customer-pii-key",
+      "port": 443,
+      "protocol": "https",
+      "relation": "decrypts_with"
+    },
+    {
+      "from": "kms-customer-pii-key",
+      "to": "production-customer-pii-vault",
+      "port": 443,
+      "protocol": "https",
+      "relation": "protects"
+    },
+    {
+      "from": "role-backend-worker",
+      "to": "role-org-admin",
+      "port": null,
+      "protocol": "iam",
+      "relation": "privilege_escalation_path"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+id: RULE-VM-LINUX-PRIV-FAIL
+name: Linux Failed Authentication for Privileged Account (root/kali/admin)
+severity: HIGH
+mitre_tactic: Credential Access
+mitre_technique: T1078.003
+description: Immediate alert for failed login or authentication attempt targeting critical accounts (root, kali, admin, administrator).
+condition:
+  dataset: syslog
+  action:
+    in: [ssh_login, user_login, su_elevation]
+  outcome: failure
+  user.name:
+    in: [root, kali, admin, administrator]
+threshold:
+  field: source.ip
+  count: 1
+  time_window_seconds: 60
+suppression_seconds: 60
+enabled: true

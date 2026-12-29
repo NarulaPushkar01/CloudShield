@@ -1,0 +1,24 @@
+================================================================================
+ATTACK DEMO: ROOT INTERACTIVE SHELL ESCALATION
+================================================================================
+MITRE Tactic:    Privilege Escalation
+MITRE Technique: T1548.003 (Abuse Elevation Control Mechanism: Sudo)
+Rule Triggered:  RULE-VM-LINUX-SUDO-SHELL (Severity: HIGH)
+Condition:       Successful sudo command executing /bin/bash, /bin/sh, or su.
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE:
+--------------------------------------------------------------------------------
+Open terminal on the Linux victim machine and run:
+
+sudo /bin/bash
+
+(Or alternatively: sudo su)
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD:
+--------------------------------------------------------------------------------
+1. Look at the "Privilege Escalation" column in the MITRE matrix.
+2. Alert fires: "Linux Sudo Privilege Elevation to Interactive Shell".
+3. Open the alert in Incident Case Hub -> Evidence Inspection:
+   Show that CloudShield captured the exact process command line: "/bin/bash"!

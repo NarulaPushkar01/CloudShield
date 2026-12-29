@@ -1,0 +1,16 @@
+id: RULE-VM-LINUX-USER-ADD
+name: Linux Local User Account Created (Potential Backdoor)
+severity: HIGH
+mitre_tactic: Persistence
+mitre_technique: T1136.001
+description: Flags creation of a new local user account on the Linux system (useradd/adduser).
+condition:
+  dataset: syslog
+  action: user_account_created
+  outcome: success
+threshold:
+  field: host.name
+  count: 1
+  time_window_seconds: 60
+suppression_seconds: 60
+enabled: true

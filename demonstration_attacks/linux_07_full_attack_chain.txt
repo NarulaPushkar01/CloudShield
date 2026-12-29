@@ -1,0 +1,33 @@
+================================================================================
+ATTACK DEMO: FULL STATEFUL KILL CHAIN (COMPLEX EVENT PROCESSING)
+================================================================================
+Attack Chain ID: CHAIN-LINUX-LOGIN-SUDO
+MITRE Tactic:    Privilege Escalation
+MITRE Technique: T1548.003
+Window Duration: 300 seconds (5 minutes)
+Trigger Effect:  ACTIVATES AUTOMATED SOAR HOST ISOLATION!
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE (Execute these 3 steps in order within 3 minutes):
+--------------------------------------------------------------------------------
+
+[STEP 1: Failed SSH Login (Attracts attention / Sets State to PROBING)]
+sshpass -p "WrongPassword999" ssh -o StrictHostKeyChecking=no user1@<LINUX_IP>
+
+[STEP 2: Successful SSH Login (Attacker gets in / Sets State to BREACHED)]
+sshpass -p "CorrectPassword123" ssh -o StrictHostKeyChecking=no user1@<LINUX_IP>
+
+[STEP 3: Execute Root Command (Sets State to ROOT ESCALATION)]
+sudo whoami
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD (THIS IS YOUR MAIN DEMO!):
+--------------------------------------------------------------------------------
+1. Explain the 300-second Redis sliding window:
+   - A single failed password does NOT fire the attack chain.
+   - It requires Step 1 (Fail) -> Step 2 (Success) -> Step 3 (Sudo) in order!
+2. The Incident Case Hub raises: "Linux failed login followed by access and sudo".
+3. Show the AUTOMATED SOAR CONTAINMENT:
+   - The victim machine is automatically placed into Quarantine.
+   - The hacker's terminal is disconnected in under 2 seconds!
+4. Open the "Graph Blast Radius" tab: Click "Generate Gemini Narrative" to show Google Gemini's instant plain-English briefing of the attack!

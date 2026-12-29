@@ -1,0 +1,18 @@
+id: RULE-VM-LINUX-SUDO-SHELL
+name: Linux Sudo Privilege Elevation to Interactive Shell
+severity: HIGH
+mitre_tactic: Privilege Escalation
+mitre_technique: T1548.003
+description: User executed an interactive root shell or privilege transition via sudo.
+condition:
+  dataset: syslog
+  action: sudo_command
+  outcome: success
+  process.command:
+    in: [/bin/bash, /bin/sh, /usr/bin/su, bash, sh, su, /bin/zsh, zsh]
+threshold:
+  field: user.name
+  count: 1
+  time_window_seconds: 60
+suppression_seconds: 60
+enabled: true

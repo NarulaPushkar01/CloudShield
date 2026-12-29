@@ -1,0 +1,38 @@
+services:
+  dashboard-api:
+    build:
+      context: .
+      dockerfile: dashboard/api/Dockerfile
+    environment:
+      CLOUDSHIELD_MODE: ${CLOUDSHIELD_MODE:-demo}
+      CLOUDSHIELD_DB: /data/cloudshield.db
+      CLOUDSHIELD_ALLOWED_ORIGINS: ${CLOUDSHIELD_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      CLOUDSHIELD_SECURE_COOKIES: ${CLOUDSHIELD_SECURE_COOKIES:-false}
+      CLOUDSHIELD_ALLOW_LIVE_ACTIONS: ${CLOUDSHIELD_ALLOW_LIVE_ACTIONS:-false}
+      CLOUDSHIELD_EMBEDDED_WORKER: ${CLOUDSHIELD_EMBEDDED_WORKER:-true}
+      CLOUDSHIELD_EXTENDED_AWS_INVENTORY: ${CLOUDSHIELD_EXTENDED_AWS_INVENTORY:-false}
+      ELASTICSEARCH_HOST: ${ELASTICSEARCH_HOST:-https://elasticsearch:9200}
+      ELASTICSEARCH_API_KEY: ${ELASTICSEARCH_API_KEY:-}
+      ES_INDEX_LOGS: ${ES_INDEX_LOGS:-siem-logs}
+      ES_INDEX_ALERTS: ${ES_INDEX_ALERTS:-siem-alerts}
+      ELASTICSEARCH_CA_CERT: ${ELASTICSEARCH_CA_CERT:-}
+    volumes:
+      - cloudshield-data:/data
+    expose: ["8000"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/ready')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    security_opt: ["no-new-privileges:true"]
+  dashboard-frontend:
+    build: ./dashboard/frontend
+    ports: ["127.0.0.1:${CLOUDSHIELD_PORT:-3000}:3000"]
+    depends_on:
+      dashboard-api:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  cloudshield-data:

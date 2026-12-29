@@ -1,0 +1,26 @@
+================================================================================
+ATTACK DEMO: BACKDOOR USER ACCOUNT CREATION (PERSISTENCE)
+================================================================================
+MITRE Tactic:    Persistence
+MITRE Technique: T1136.001 (Create Account: Local Account)
+Rule Triggered:  RULE-VM-LINUX-USER-ADD (Severity: HIGH)
+Condition:       Detection of useradd or adduser command creating a new account.
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE:
+--------------------------------------------------------------------------------
+Open terminal on the Linux victim machine and run:
+
+sudo useradd -m backdoor_hacker
+
+--------------------------------------------------------------------------------
+CLEANUP COMMAND (Run after demonstration):
+--------------------------------------------------------------------------------
+sudo userdel -r backdoor_hacker
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD:
+--------------------------------------------------------------------------------
+1. Look at the "Persistence" column on the dashboard.
+2. Alert lights up: "Linux Local User Account Created (Potential Backdoor)".
+3. Show the evaluators that CloudShield instantly caught the creation of the user "backdoor_hacker".

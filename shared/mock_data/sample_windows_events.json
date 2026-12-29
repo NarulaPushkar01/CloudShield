@@ -1,0 +1,51 @@
+[
+  {
+    "EventID": 4625,
+    "TimeCreated": "2026-11-01T18:00:00Z",
+    "Computer": "CORP-WIN-01",
+    "SubjectUserName": "SYSTEM",
+    "TargetUserName": "Administrator",
+    "IpAddress": "192.168.10.55",
+    "IpPort": "54821",
+    "FailureReason": "Unknown user name or bad password",
+    "LogonType": 3,
+    "ProcessName": "C:\\Windows\\System32\\svchost.exe"
+  },
+  {
+    "EventID": 4624,
+    "TimeCreated": "2026-11-01T18:02:00Z",
+    "Computer": "CORP-WIN-01",
+    "SubjectUserName": "SYSTEM",
+    "TargetUserName": "jdoe",
+    "IpAddress": "10.0.1.20",
+    "IpPort": "55001",
+    "LogonType": 3,
+    "ProcessName": "C:\\Windows\\System32\\lsass.exe"
+  },
+  {
+    "EventID": 4688,
+    "TimeCreated": "2026-11-01T18:05:00Z",
+    "Computer": "CORP-WIN-01",
+    "SubjectUserName": "jdoe",
+    "NewProcessName": "C:\\Windows\\System32\\cmd.exe",
+    "CommandLine": "cmd.exe /c whoami && net user",
+    "IpAddress": "10.0.1.20"
+  },
+  {
+    "EventID": 4720,
+    "TimeCreated": "2026-11-01T18:10:00Z",
+    "Computer": "CORP-WIN-01",
+    "SubjectUserName": "jdoe",
+    "TargetUserName": "backdoor_admin",
+    "IpAddress": "10.0.1.20"
+  },
+  {
+    "EventID": 4732,
+    "TimeCreated": "2026-11-01T18:11:00Z",
+    "Computer": "CORP-WIN-01",
+    "SubjectUserName": "jdoe",
+    "TargetUserName": "backdoor_admin",
+    "GroupName": "Administrators",
+    "IpAddress": "10.0.1.20"
+  }
+]

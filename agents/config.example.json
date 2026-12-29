@@ -1,0 +1,1 @@
+{"server":"https://YOUR-SIEM-IP:8443","os":"linux","token_file":"agent.token","spool":"agent-state.db","interval":5,"lab_http":false}

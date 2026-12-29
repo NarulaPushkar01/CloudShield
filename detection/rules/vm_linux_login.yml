@@ -1,0 +1,17 @@
+id: RULE-VM-LINUX
+name: Linux repeated failed logins
+severity: HIGH
+mitre_tactic: Credential Access
+mitre_technique: T1110.001
+description: Five failed logins from one source on this enrolled VM within one minute.
+condition:
+  dataset: syslog
+  action:
+    in: [ssh_login, user_login]
+  outcome: failure
+threshold:
+  field: source.ip
+  count: 5
+  time_window_seconds: 60
+suppression_seconds: 300
+enabled: true

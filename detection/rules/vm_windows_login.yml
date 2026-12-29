@@ -1,0 +1,16 @@
+id: RULE-VM-WINDOWS
+name: Windows repeated failed logins
+severity: HIGH
+mitre_tactic: Credential Access
+mitre_technique: T1110.001
+description: Five failed logins from one source on this enrolled VM within one minute.
+condition:
+  dataset: windows_events
+  action: windows_logon
+  outcome: failure
+threshold:
+  field: source.ip
+  count: 5
+  time_window_seconds: 60
+suppression_seconds: 300
+enabled: true

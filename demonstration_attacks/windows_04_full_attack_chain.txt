@@ -1,0 +1,29 @@
+================================================================================
+ATTACK DEMO: WINDOWS STATEFUL ATTACK CHAIN (LOGIN -> ACCESS -> PROCESS)
+================================================================================
+Attack Chain ID: CHAIN-WINDOWS-LOGIN-PROCESS
+MITRE Tactic:    Execution
+MITRE Technique: T1059 (Command and Scripting Interpreter)
+Window Duration: 300 seconds (5 minutes)
+Windows Events:  Event 4625 (Logon Fail) -> Event 4624 (Logon OK) -> Event 4688 (Process Spawn)
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE (Execute these 3 steps in PowerShell within 3 minutes):
+--------------------------------------------------------------------------------
+
+[STEP 1: Failed Logon Attempt (Generates Event ID 4625)]
+net use \\127.0.0.1\IPC$ /user:Attacker BadPassword999!
+
+[STEP 2: Successful Logon with Your Valid Windows Account (Generates Event ID 4624)]
+net use \\127.0.0.1\IPC$
+
+[STEP 3: Spawn Suspicious Process for Privilege Inspection (Generates Event ID 4688)]
+Start-Process cmd.exe -ArgumentList "/c whoami /priv"
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD:
+--------------------------------------------------------------------------------
+1. Explain the multi-step sequence in Windows:
+   - Event 4625 (Fail) -> Event 4624 (Logon) -> Event 4688 (cmd.exe spawned).
+2. The dashboard raises: "Windows failed login followed by access and process creation".
+3. Show that CloudShield correlates across different Windows Event IDs in Redis without bogging down the database!

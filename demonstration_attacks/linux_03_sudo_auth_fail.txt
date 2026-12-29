@@ -1,0 +1,24 @@
+================================================================================
+ATTACK DEMO: LINUX SUDO AUTHENTICATION FAILURE (INCORRECT PASSWORD)
+================================================================================
+MITRE Tactic:    Privilege Escalation
+MITRE Technique: T1548.003 (Sudo and Sudo Caching)
+Rule Triggered:  RULE-VM-LINUX-SUDO-FAIL (Severity: HIGH)
+Condition:       1 failed sudo password authentication attempt within 60s.
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE:
+--------------------------------------------------------------------------------
+Open terminal on the Linux victim machine and run:
+
+sudo -k && sudo whoami
+
+When prompted for password:
+[sudo] password for user: <Type an INCORRECT password and press Enter>
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD:
+--------------------------------------------------------------------------------
+1. Look at the "Privilege Escalation" column in the MITRE matrix.
+2. An alert triggers: "Linux Sudo Authentication Failure / Incorrect Sudo Password".
+3. Show that CloudShield intercepts local PAM authentication failures from PAM and journald.

@@ -1,0 +1,26 @@
+================================================================================
+ATTACK DEMO: WINDOWS FAILED LOGONS / BRUTE FORCE (CREDENTIAL ACCESS)
+================================================================================
+MITRE Tactic:    Credential Access
+MITRE Technique: T1110.001 (Brute Force: Password Guessing)
+Rule Triggered:  RULE-VM-WINDOWS (Severity: HIGH)
+Windows Event:   Event ID 4625 (An account failed to log on)
+Condition:       5+ failed logons within 60 seconds from the same source IP.
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE:
+--------------------------------------------------------------------------------
+Open PowerShell on your Windows monitored machine and paste:
+
+1..6 | ForEach-Object {
+    net use \\localhost\IPC$ /user:Attacker$_ WrongPassword123!
+}
+
+(Alternatively: Lock your Windows screen and intentionally type the wrong password 5 times)
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD:
+--------------------------------------------------------------------------------
+1. Look at the "Credential Access" column on the dashboard.
+2. Alert lights up: "Windows repeated failed logins" with HIGH severity badge.
+3. Show that CloudShield ingested Event ID 4625 and normalized it to action 'windows_logon' with outcome 'failure'.

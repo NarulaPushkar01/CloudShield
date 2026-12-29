@@ -1,0 +1,16 @@
+id: RULE-AWS-001
+name: Multiple Failed AWS Console Logins
+severity: HIGH
+mitre_tactic: Credential Access
+mitre_technique: T1110.001
+description: Detects brute force attempt against AWS Console logins
+
+condition:
+  dataset: cloudtrail
+  action: ConsoleLogin
+  outcome: failure
+
+threshold:
+  field: source.ip
+  count: 5
+  time_window_seconds: 60

@@ -1,0 +1,27 @@
+================================================================================
+ATTACK DEMO: WINDOWS BACKDOOR USER CREATION (PERSISTENCE)
+================================================================================
+MITRE Tactic:    Persistence
+MITRE Technique: T1136.001 (Create Account: Local Account)
+Rule Triggered:  RULE-WIN-001 (Severity: HIGH)
+Windows Event:   Event ID 4720 (A user account was created)
+Condition:       1 successful user account creation event.
+
+--------------------------------------------------------------------------------
+HOW TO EXECUTE:
+--------------------------------------------------------------------------------
+Open PowerShell or Command Prompt as ADMINISTRATOR on Windows, and run:
+
+net user BackdoorUser P@ssw0rd999! /add
+
+--------------------------------------------------------------------------------
+CLEANUP COMMAND (Run after demonstration):
+--------------------------------------------------------------------------------
+net user BackdoorUser /delete
+
+--------------------------------------------------------------------------------
+WHAT TO SHOW ON DASHBOARD:
+--------------------------------------------------------------------------------
+1. Look at the "Persistence" column on the dashboard.
+2. Alert lights up: "Windows User Account Created — Review Required".
+3. Show the evaluators that CloudShield extracted Event ID 4720 and identified the newly created username: "BackdoorUser".

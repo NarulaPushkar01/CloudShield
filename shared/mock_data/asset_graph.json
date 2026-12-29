@@ -1,0 +1,412 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "name": "Prod-Web-Server-01",
+      "type": "compute",
+      "criticality": "HIGH",
+      "environment": "prod",
+      "private_ip": "10.0.1.15",
+      "public_ip": "54.210.10.15",
+      "is_internet_facing": true,
+      "iam_role": "WebInstanceAppRole",
+      "id": "i-0a1b2c3d4e5f0001",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Public-DMZ-Subnet",
+      "type": "network",
+      "criticality": "MEDIUM",
+      "environment": "prod",
+      "cidr": "10.0.1.0/24",
+      "is_internet_facing": true,
+      "id": "subnet-public-1a",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Prod-API-Backend",
+      "type": "compute",
+      "criticality": "HIGH",
+      "environment": "prod",
+      "private_ip": "10.0.2.20",
+      "public_ip": null,
+      "is_internet_facing": false,
+      "iam_role": "BackendWorkerRole",
+      "id": "i-0a1b2c3d4e5f0002",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Private-App-Subnet",
+      "type": "network",
+      "criticality": "HIGH",
+      "environment": "prod",
+      "cidr": "10.0.2.0/24",
+      "is_internet_facing": false,
+      "id": "subnet-app-1a",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Dev-JumpHost-Bastion",
+      "type": "compute",
+      "criticality": "MEDIUM",
+      "environment": "dev",
+      "private_ip": "10.0.0.1",
+      "public_ip": "54.210.99.100",
+      "is_internet_facing": true,
+      "iam_role": "DevReadOnlyRole",
+      "id": "i-0a1b2c3d4e5f0003",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "id": "role-devreadonlyrole",
+      "name": "DevReadOnlyRole",
+      "type": "iam",
+      "criticality": "LOW",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "id": "subnet-public-1b",
+      "environment_id": "env-demo-lab",
+      "type": "network",
+      "name": "subnet-public-1b",
+      "criticality": "UNKNOWN",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Production-Customer-DB",
+      "type": "database",
+      "criticality": "CRITICAL",
+      "environment": "prod",
+      "private_ip": "10.0.3.50",
+      "port": 5432,
+      "engine": "postgres",
+      "is_internet_facing": false,
+      "id": "rds-customer-pii-postgres",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Isolated-Database-Subnet",
+      "type": "network",
+      "criticality": "CRITICAL",
+      "environment": "prod",
+      "cidr": "10.0.3.0/24",
+      "is_internet_facing": false,
+      "id": "subnet-db-1a",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Billing-Ledger-DB",
+      "type": "database",
+      "criticality": "CRITICAL",
+      "environment": "prod",
+      "private_ip": "10.0.3.51",
+      "port": 3306,
+      "engine": "mysql",
+      "is_internet_facing": false,
+      "id": "rds-billing-mysql",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "id": "subnet-db-1b",
+      "environment_id": "env-demo-lab",
+      "type": "network",
+      "name": "subnet-db-1b",
+      "criticality": "UNKNOWN",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Customer-PII-S3-Vault",
+      "type": "storage",
+      "criticality": "CRITICAL",
+      "environment": "prod",
+      "arn": "arn:aws:s3:::cloudshield-customer-pii-vault",
+      "is_internet_facing": false,
+      "id": "production-customer-pii-vault",
+      "raw_asset_id": "cloudshield-customer-pii-vault",
+      "aliases": [
+        "s3://cloudshield-customer-pii-vault"
+      ],
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Public-Web-Assets",
+      "type": "storage",
+      "criticality": "LOW",
+      "environment": "prod",
+      "arn": "arn:aws:s3:::prod-app-assets",
+      "is_internet_facing": true,
+      "id": "prod-app-assets",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Database-Backups-ColdStorage",
+      "type": "storage",
+      "criticality": "HIGH",
+      "environment": "prod",
+      "arn": "arn:aws:s3:::internal-audit-backups",
+      "is_internet_facing": false,
+      "id": "internal-audit-backups",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "WebInstanceAppRole",
+      "type": "iam",
+      "criticality": "MEDIUM",
+      "environment": "prod",
+      "policies": [
+        "AmazonS3ReadOnlyAccess",
+        "CloudWatchAgentServerPolicy"
+      ],
+      "is_internet_facing": false,
+      "id": "role-web-instance",
+      "aliases": [
+        "role-webinstanceapprole"
+      ],
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "BackendWorkerRole",
+      "type": "iam",
+      "criticality": "HIGH",
+      "environment": "prod",
+      "policies": [
+        "AmazonRDSFullAccess",
+        "SensitiveS3ReadWritePolicy"
+      ],
+      "is_internet_facing": false,
+      "id": "role-backend-worker",
+      "aliases": [
+        "role-backendworkerrole"
+      ],
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "OrganizationAdministratorRole",
+      "type": "iam",
+      "criticality": "CRITICAL",
+      "environment": "prod",
+      "policies": [
+        "AdministratorAccess"
+      ],
+      "is_internet_facing": false,
+      "id": "role-org-admin",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "KMS-Customer-PII-MasterKey",
+      "type": "security",
+      "criticality": "CRITICAL",
+      "environment": "prod",
+      "arn": "arn:aws:kms:us-east-1:123456789012:key/a1b2c3d4-e5f6-7890",
+      "is_internet_facing": false,
+      "id": "kms-customer-pii-key",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "RDS-Postgres-MasterCredentials",
+      "type": "security",
+      "criticality": "CRITICAL",
+      "environment": "prod",
+      "arn": "arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db/master",
+      "is_internet_facing": false,
+      "id": "secrets-db-master-creds",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    },
+    {
+      "name": "Production-VPC-Main",
+      "type": "network",
+      "criticality": "HIGH",
+      "environment": "prod",
+      "cidr": "10.0.0.0/16",
+      "is_internet_facing": false,
+      "id": "vpc-prod-main",
+      "environment_id": "env-demo-lab",
+      "provenance": "Curated demonstration inventory"
+    }
+  ],
+  "edges": [
+    {
+      "relation": "assumes_role",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0001",
+      "target": "role-web-instance",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "in_subnet",
+      "weight": 0.5,
+      "source": "i-0a1b2c3d4e5f0001",
+      "target": "subnet-public-1a",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "routes_traffic",
+      "port": 8080,
+      "protocol": "tcp",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0001",
+      "target": "i-0a1b2c3d4e5f0002",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "reads_storage",
+      "port": 443,
+      "protocol": "https",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0001",
+      "target": "prod-app-assets",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "assumes_role",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "role-backend-worker",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "in_subnet",
+      "weight": 0.5,
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "subnet-app-1a",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "queries_db",
+      "port": 5432,
+      "protocol": "tcp",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "rds-customer-pii-postgres",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "queries_db",
+      "port": 3306,
+      "protocol": "tcp",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "rds-billing-mysql",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "reads_storage",
+      "port": 443,
+      "protocol": "https",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "production-customer-pii-vault",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "reads_secret",
+      "port": 443,
+      "protocol": "https",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "secrets-db-master-creds",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "assumes_role",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0003",
+      "target": "role-devreadonlyrole",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "in_subnet",
+      "weight": 0.5,
+      "source": "i-0a1b2c3d4e5f0003",
+      "target": "subnet-public-1b",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "ssh_management",
+      "port": 22,
+      "protocol": "ssh",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0003",
+      "target": "i-0a1b2c3d4e5f0001",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "ssh_management",
+      "port": 22,
+      "protocol": "ssh",
+      "weight": 1.0,
+      "source": "i-0a1b2c3d4e5f0003",
+      "target": "i-0a1b2c3d4e5f0002",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "in_subnet",
+      "weight": 0.5,
+      "source": "rds-customer-pii-postgres",
+      "target": "subnet-db-1a",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "in_subnet",
+      "weight": 0.5,
+      "source": "rds-billing-mysql",
+      "target": "subnet-db-1b",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "decrypts_with",
+      "port": 443,
+      "protocol": "https",
+      "weight": 1.0,
+      "source": "role-backend-worker",
+      "target": "kms-customer-pii-key",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "privilege_escalation_path",
+      "port": null,
+      "protocol": "iam",
+      "weight": 1.0,
+      "source": "role-backend-worker",
+      "target": "role-org-admin",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "protects",
+      "port": 443,
+      "protocol": "https",
+      "weight": 1.0,
+      "source": "kms-customer-pii-key",
+      "target": "production-customer-pii-vault",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    },
+    {
+      "relation": "authenticates_with",
+      "port": 5432,
+      "protocol": "tcp",
+      "weight": 1.0,
+      "source": "secrets-db-master-creds",
+      "target": "rds-customer-pii-postgres",
+      "evidence": "Curated demonstration relationship; not observed AWS access"
+    }
+  ]
+}

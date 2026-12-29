@@ -1,0 +1,12 @@
+{
+  "id": "RULE-SSH-001",
+  "name": "Repeated SSH authentication failures",
+  "description": "Five failed SSH sign-ins from one source IP in a minute. Investigate before responding.",
+  "severity": "HIGH",
+  "mitre_tactic": "Credential Access",
+  "mitre_technique": "T1110.001",
+  "condition": {"dataset":"syslog","action":"ssh_login","outcome":"failure"},
+  "threshold": {"field":"source.ip","count":5,"time_window_seconds":60},
+  "enabled": true,
+  "suppression_seconds": 300
+}

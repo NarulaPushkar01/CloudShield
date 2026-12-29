@@ -1,0 +1,16 @@
+id: RULE-WIN-001
+name: Windows User Account Created — Review Required
+severity: HIGH
+mitre_tactic: Persistence
+mitre_technique: T1136.001
+description: Flags creation of a local or domain account (EventID 4720); authorization must be checked by an analyst.
+
+condition:
+  dataset: windows_events
+  action: user_account_created
+  outcome: success
+
+threshold:
+  field: host.name
+  count: 1
+  time_window_seconds: 60

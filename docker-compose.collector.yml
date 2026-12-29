@@ -1,0 +1,32 @@
+# Optional collector, run on a host that can reach your HTTPS console URL.
+services:
+  file-collector:
+    build:
+      context: .
+      dockerfile: collector/Dockerfile
+    command:
+      - --url
+      - ${COLLECTOR_URL:?Set the HTTPS CloudShield URL}
+      - --token-file
+      - /run/secrets/source_token
+      - --file
+      - /input/events.jsonl
+      - --format
+      - ${COLLECTOR_FORMAT:-normalized}
+      - --checkpoint
+      - /state/checkpoint.json
+      - --deadletter
+      - /state/rejected.jsonl
+    volumes:
+      - ./collector-input:/input:ro
+      - collector-state:/state
+    secrets:
+      - source_token
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+secrets:
+  source_token:
+    file: ${COLLECTOR_TOKEN_FILE:?Set the source token file path}
+volumes:
+  collector-state:

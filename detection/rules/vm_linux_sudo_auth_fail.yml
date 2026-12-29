@@ -1,0 +1,16 @@
+id: RULE-VM-LINUX-SUDO-FAIL
+name: Linux Sudo Authentication Failure / Incorrect Sudo Password
+severity: HIGH
+mitre_tactic: Privilege Escalation
+mitre_technique: T1548.003
+description: Failed privilege escalation attempt via sudo due to incorrect password or unauthorized user.
+condition:
+  dataset: syslog
+  action: sudo_command
+  outcome: failure
+threshold:
+  field: user.name
+  count: 1
+  time_window_seconds: 60
+suppression_seconds: 60
+enabled: true

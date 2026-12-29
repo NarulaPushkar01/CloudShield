@@ -1,0 +1,866 @@
+{
+  "nodes": [
+    {
+      "id": "i-0a1b2c3d4e5f0001",
+      "type": "customAssetNode",
+      "position": {
+        "x": 100,
+        "y": 60
+      },
+      "data": {
+        "label": "Prod-Web-Server-01",
+        "asset_id": "i-0a1b2c3d4e5f0001",
+        "asset_type": "compute",
+        "criticality": "HIGH",
+        "environment": "prod",
+        "ip": "10.0.1.15",
+        "is_internet_facing": true,
+        "exposure_score": 100
+      },
+      "style": {
+        "background": "#b45309",
+        "color": "#ffffff",
+        "border": "2px solid #f59e0b",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "role-webinstanceapprole",
+      "type": "customAssetNode",
+      "position": {
+        "x": 380,
+        "y": 60
+      },
+      "data": {
+        "label": "role-webinstanceapprole",
+        "asset_id": "role-webinstanceapprole",
+        "asset_type": "compute",
+        "criticality": "MEDIUM",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#1d4ed8",
+        "color": "#ffffff",
+        "border": "2px solid #3b82f6",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "subnet-public-1a",
+      "type": "customAssetNode",
+      "position": {
+        "x": 240,
+        "y": 60
+      },
+      "data": {
+        "label": "Public-DMZ-Subnet",
+        "asset_id": "subnet-public-1a",
+        "asset_type": "network",
+        "criticality": "MEDIUM",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": true,
+        "exposure_score": 50
+      },
+      "style": {
+        "background": "#1d4ed8",
+        "color": "#ffffff",
+        "border": "2px solid #3b82f6",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "i-0a1b2c3d4e5f0002",
+      "type": "customAssetNode",
+      "position": {
+        "x": 380,
+        "y": 180
+      },
+      "data": {
+        "label": "Prod-API-Backend",
+        "asset_id": "i-0a1b2c3d4e5f0002",
+        "asset_type": "compute",
+        "criticality": "HIGH",
+        "environment": "prod",
+        "ip": "10.0.2.20",
+        "is_internet_facing": false,
+        "exposure_score": 70
+      },
+      "style": {
+        "background": "#b45309",
+        "color": "#ffffff",
+        "border": "2px solid #f59e0b",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "role-backendworkerrole",
+      "type": "customAssetNode",
+      "position": {
+        "x": 380,
+        "y": 300
+      },
+      "data": {
+        "label": "role-backendworkerrole",
+        "asset_id": "role-backendworkerrole",
+        "asset_type": "compute",
+        "criticality": "MEDIUM",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#1d4ed8",
+        "color": "#ffffff",
+        "border": "2px solid #3b82f6",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "subnet-app-1a",
+      "type": "customAssetNode",
+      "position": {
+        "x": 240,
+        "y": 180
+      },
+      "data": {
+        "label": "Private-App-Subnet",
+        "asset_id": "subnet-app-1a",
+        "asset_type": "network",
+        "criticality": "HIGH",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#b45309",
+        "color": "#ffffff",
+        "border": "2px solid #f59e0b",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "i-0a1b2c3d4e5f0003",
+      "type": "customAssetNode",
+      "position": {
+        "x": 100,
+        "y": 180
+      },
+      "data": {
+        "label": "Dev-JumpHost-Bastion",
+        "asset_id": "i-0a1b2c3d4e5f0003",
+        "asset_type": "compute",
+        "criticality": "MEDIUM",
+        "environment": "dev",
+        "ip": "10.0.0.1",
+        "is_internet_facing": true,
+        "exposure_score": 100
+      },
+      "style": {
+        "background": "#1d4ed8",
+        "color": "#ffffff",
+        "border": "2px solid #3b82f6",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "role-devreadonlyrole",
+      "type": "customAssetNode",
+      "position": {
+        "x": 380,
+        "y": 420
+      },
+      "data": {
+        "label": "role-devreadonlyrole",
+        "asset_id": "role-devreadonlyrole",
+        "asset_type": "compute",
+        "criticality": "MEDIUM",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#1d4ed8",
+        "color": "#ffffff",
+        "border": "2px solid #3b82f6",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "subnet-public-1b",
+      "type": "customAssetNode",
+      "position": {
+        "x": 380,
+        "y": 540
+      },
+      "data": {
+        "label": "subnet-public-1b",
+        "asset_id": "subnet-public-1b",
+        "asset_type": "compute",
+        "criticality": "MEDIUM",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#1d4ed8",
+        "color": "#ffffff",
+        "border": "2px solid #3b82f6",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "rds-customer-pii-postgres",
+      "type": "customAssetNode",
+      "position": {
+        "x": 680,
+        "y": 60
+      },
+      "data": {
+        "label": "Production-Customer-DB",
+        "asset_id": "rds-customer-pii-postgres",
+        "asset_type": "database",
+        "criticality": "CRITICAL",
+        "environment": "prod",
+        "ip": "10.0.3.50",
+        "is_internet_facing": false,
+        "exposure_score": 35
+      },
+      "style": {
+        "background": "#991b1b",
+        "color": "#ffffff",
+        "border": "2px solid #ef4444",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "subnet-db-1a",
+      "type": "customAssetNode",
+      "position": {
+        "x": 240,
+        "y": 300
+      },
+      "data": {
+        "label": "Isolated-Database-Subnet",
+        "asset_id": "subnet-db-1a",
+        "asset_type": "network",
+        "criticality": "CRITICAL",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#991b1b",
+        "color": "#ffffff",
+        "border": "2px solid #ef4444",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "rds-billing-mysql",
+      "type": "customAssetNode",
+      "position": {
+        "x": 680,
+        "y": 180
+      },
+      "data": {
+        "label": "Billing-Ledger-DB",
+        "asset_id": "rds-billing-mysql",
+        "asset_type": "database",
+        "criticality": "CRITICAL",
+        "environment": "prod",
+        "ip": "10.0.3.51",
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#991b1b",
+        "color": "#ffffff",
+        "border": "2px solid #ef4444",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "subnet-db-1b",
+      "type": "customAssetNode",
+      "position": {
+        "x": 380,
+        "y": 660
+      },
+      "data": {
+        "label": "subnet-db-1b",
+        "asset_id": "subnet-db-1b",
+        "asset_type": "compute",
+        "criticality": "MEDIUM",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#1d4ed8",
+        "color": "#ffffff",
+        "border": "2px solid #3b82f6",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "production-customer-pii-vault",
+      "type": "customAssetNode",
+      "position": {
+        "x": 680,
+        "y": 280
+      },
+      "data": {
+        "label": "Customer-PII-S3-Vault",
+        "asset_id": "production-customer-pii-vault",
+        "asset_type": "storage",
+        "criticality": "CRITICAL",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#991b1b",
+        "color": "#ffffff",
+        "border": "2px solid #ef4444",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "prod-app-assets",
+      "type": "customAssetNode",
+      "position": {
+        "x": 680,
+        "y": 400
+      },
+      "data": {
+        "label": "Public-Web-Assets",
+        "asset_id": "prod-app-assets",
+        "asset_type": "storage",
+        "criticality": "LOW",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": true,
+        "exposure_score": 50
+      },
+      "style": {
+        "background": "#334155",
+        "color": "#ffffff",
+        "border": "2px solid #64748b",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "internal-audit-backups",
+      "type": "customAssetNode",
+      "position": {
+        "x": 680,
+        "y": 520
+      },
+      "data": {
+        "label": "Database-Backups-ColdStorage",
+        "asset_id": "internal-audit-backups",
+        "asset_type": "storage",
+        "criticality": "HIGH",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#b45309",
+        "color": "#ffffff",
+        "border": "2px solid #f59e0b",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "role-web-instance",
+      "type": "customAssetNode",
+      "position": {
+        "x": 980,
+        "y": 280
+      },
+      "data": {
+        "label": "WebInstanceAppRole",
+        "asset_id": "role-web-instance",
+        "asset_type": "iam",
+        "criticality": "MEDIUM",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#1d4ed8",
+        "color": "#ffffff",
+        "border": "2px solid #3b82f6",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "role-backend-worker",
+      "type": "customAssetNode",
+      "position": {
+        "x": 980,
+        "y": 400
+      },
+      "data": {
+        "label": "BackendWorkerRole",
+        "asset_id": "role-backend-worker",
+        "asset_type": "iam",
+        "criticality": "HIGH",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 65
+      },
+      "style": {
+        "background": "#b45309",
+        "color": "#ffffff",
+        "border": "2px solid #f59e0b",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "role-org-admin",
+      "type": "customAssetNode",
+      "position": {
+        "x": 980,
+        "y": 520
+      },
+      "data": {
+        "label": "OrganizationAdministratorRole",
+        "asset_id": "role-org-admin",
+        "asset_type": "iam",
+        "criticality": "CRITICAL",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#991b1b",
+        "color": "#ffffff",
+        "border": "2px solid #ef4444",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "kms-customer-pii-key",
+      "type": "customAssetNode",
+      "position": {
+        "x": 980,
+        "y": 60
+      },
+      "data": {
+        "label": "KMS-Customer-PII-MasterKey",
+        "asset_id": "kms-customer-pii-key",
+        "asset_type": "security",
+        "criticality": "CRITICAL",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 35
+      },
+      "style": {
+        "background": "#991b1b",
+        "color": "#ffffff",
+        "border": "2px solid #ef4444",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "secrets-db-master-creds",
+      "type": "customAssetNode",
+      "position": {
+        "x": 980,
+        "y": 180
+      },
+      "data": {
+        "label": "RDS-Postgres-MasterCredentials",
+        "asset_id": "secrets-db-master-creds",
+        "asset_type": "security",
+        "criticality": "CRITICAL",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 50
+      },
+      "style": {
+        "background": "#991b1b",
+        "color": "#ffffff",
+        "border": "2px solid #ef4444",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    },
+    {
+      "id": "vpc-prod-main",
+      "type": "customAssetNode",
+      "position": {
+        "x": 240,
+        "y": 420
+      },
+      "data": {
+        "label": "Production-VPC-Main",
+        "asset_id": "vpc-prod-main",
+        "asset_type": "network",
+        "criticality": "HIGH",
+        "environment": "prod",
+        "ip": null,
+        "is_internet_facing": false,
+        "exposure_score": 20
+      },
+      "style": {
+        "background": "#b45309",
+        "color": "#ffffff",
+        "border": "2px solid #f59e0b",
+        "borderRadius": "8px",
+        "padding": "12px",
+        "fontWeight": "600",
+        "fontSize": "12px",
+        "width": 200,
+        "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.2)"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-i-0a1b2c3d4e5f0001-role-webinstanceapprole-1",
+      "source": "i-0a1b2c3d4e5f0001",
+      "target": "role-webinstanceapprole",
+      "label": "assumes_role",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0001-subnet-public-1a-2",
+      "source": "i-0a1b2c3d4e5f0001",
+      "target": "subnet-public-1a",
+      "label": "in_subnet",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0001-i-0a1b2c3d4e5f0002-3",
+      "source": "i-0a1b2c3d4e5f0001",
+      "target": "i-0a1b2c3d4e5f0002",
+      "label": "routes_traffic:8080",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0001-prod-app-assets-4",
+      "source": "i-0a1b2c3d4e5f0001",
+      "target": "prod-app-assets",
+      "label": "reads_storage:443",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0002-role-backendworkerrole-5",
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "role-backendworkerrole",
+      "label": "assumes_role",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0002-subnet-app-1a-6",
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "subnet-app-1a",
+      "label": "in_subnet",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0002-rds-customer-pii-postgres-7",
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "rds-customer-pii-postgres",
+      "label": "queries_db:5432",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0002-rds-billing-mysql-8",
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "rds-billing-mysql",
+      "label": "queries_db:3306",
+      "animated": true,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0002-production-customer-pii-vault-9",
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "production-customer-pii-vault",
+      "label": "exfiltrates_access:443",
+      "animated": true,
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 2.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0002-secrets-db-master-creds-10",
+      "source": "i-0a1b2c3d4e5f0002",
+      "target": "secrets-db-master-creds",
+      "label": "reads_secret:443",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0003-role-devreadonlyrole-11",
+      "source": "i-0a1b2c3d4e5f0003",
+      "target": "role-devreadonlyrole",
+      "label": "assumes_role",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0003-subnet-public-1b-12",
+      "source": "i-0a1b2c3d4e5f0003",
+      "target": "subnet-public-1b",
+      "label": "in_subnet",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0003-i-0a1b2c3d4e5f0001-13",
+      "source": "i-0a1b2c3d4e5f0003",
+      "target": "i-0a1b2c3d4e5f0001",
+      "label": "ssh_management:22",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-i-0a1b2c3d4e5f0003-i-0a1b2c3d4e5f0002-14",
+      "source": "i-0a1b2c3d4e5f0003",
+      "target": "i-0a1b2c3d4e5f0002",
+      "label": "ssh_management:22",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-rds-customer-pii-postgres-subnet-db-1a-15",
+      "source": "rds-customer-pii-postgres",
+      "target": "subnet-db-1a",
+      "label": "in_subnet",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-rds-billing-mysql-subnet-db-1b-16",
+      "source": "rds-billing-mysql",
+      "target": "subnet-db-1b",
+      "label": "in_subnet",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-role-backend-worker-kms-customer-pii-key-17",
+      "source": "role-backend-worker",
+      "target": "kms-customer-pii-key",
+      "label": "decrypts_with:443",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-role-backend-worker-role-org-admin-18",
+      "source": "role-backend-worker",
+      "target": "role-org-admin",
+      "label": "privilege_escalation_path",
+      "animated": true,
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 2.5
+      }
+    },
+    {
+      "id": "e-kms-customer-pii-key-production-customer-pii-vault-19",
+      "source": "kms-customer-pii-key",
+      "target": "production-customer-pii-vault",
+      "label": "protects:443",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "id": "e-secrets-db-master-creds-rds-customer-pii-postgres-20",
+      "source": "secrets-db-master-creds",
+      "target": "rds-customer-pii-postgres",
+      "label": "authenticates_with:5432",
+      "animated": false,
+      "style": {
+        "stroke": "#94a3b8",
+        "strokeWidth": 1.5
+      }
+    }
+  ],
+  "node_count": 22,
+  "edge_count": 20
+}

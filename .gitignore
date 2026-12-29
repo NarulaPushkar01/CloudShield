@@ -1,0 +1,28 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.token
+secrets/
+
+# Local databases and runtime state
+*.db
+*.db-wal
+*.db-shm
+data/
+artifacts/
+collector-state/
+collector-input/
+
+# Python caches and virtualenvs
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node build outputs
+**/node_modules/
+**/dist/
+
+# Archives
+*.zip
